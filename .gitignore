@@ -1,0 +1,31 @@
+# Environment
+.env
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Project
+repos/
+outputs/
+*.log
+
+# Assignment files (not part of submission)
+Take-Home Assignment*
+
+# OS
+.DS_Store
+Thumbs.db

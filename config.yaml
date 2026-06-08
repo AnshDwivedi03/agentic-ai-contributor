@@ -1,0 +1,25 @@
+llm:
+  provider: "gemini"              # gemini or groq
+  model: "gemini-2.5-flash"      # Primary: gemini-2.5-flash | Fallback: llama-3.3-70b-versatile
+  temperature: 0.2                # Low for deterministic code generation
+  max_tokens: 8192
+  fallback_provider: "groq"       # Auto-switch on rate limit
+  fallback_model: "llama-3.3-70b-versatile"
+
+agent:
+  max_retries: 3                  # Self-correction retries on validation failure
+  max_agent_steps: 30             # Safety limit on ReAct loop iterations
+  repo_cache_dir: "./repos"       # Where to clone target repos
+
+validation:
+  run_build: true
+  run_tests: true
+  run_vet: true
+  run_lint: false                 # golangci-lint (requires separate install)
+  test_timeout: "120s"
+
+output:
+  dir: "./outputs"
+  save_diff: true
+  save_pr_summary: true
+  save_conversation_log: true
